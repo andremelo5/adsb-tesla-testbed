@@ -1,0 +1,196 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Frames transmitted in 120\,s of replayed traffic, and overhead of TESLA: extra (MAC and key) frames as a percentage of the real frames. A: $T$=1\,s, $d$=2; B: $T$=2\,s, $d$=1; C: $T$=5\,s, $d$=1.}
+\label{tab:overhead}
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Frames} & Overhead \\
+\cmidrule(lr){3-5}
+Dataset & Config. & Real & MAC & Key & (\%) \\
+\midrule
+PT & A & 6614 & 3301 & 8688 & 181 \\
+ & B & 6614 & 3301 & 4677 & 121 \\
+ & C & 6614 & 3301 & 1878 & 78 \\
+\midrule
+LHR & A & 13558 & 6755 & 21648 & 209 \\
+ & B & 13558 & 6755 & 12576 & 143 \\
+ & C & 13558 & 6755 & 5361 & 89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Offline runs (no radio): loss of frames, verdicts of the MACs received, and attacks detected. The control has no MACs. In the late MAC runs, the \texttt{UNSAFE} MACs include the attacks and, with B and C, legitimate MACs rejected because of the clock tolerance. Configurations as in Table~\ref{tab:overhead}.}
+\label{tab:offline}
+\begin{tabular}{llrrrrr}
+\toprule
+ & & Loss & \multicolumn{3}{c}{MAC verdicts} & Attacks \\
+\cmidrule(lr){4-6}
+Dataset & Config. & (\%) & Authentic & Unverified & Unsafe & detected \\
+\midrule
+\multicolumn{7}{l}{\emph{TESLA}} \\
+PT & A & 0.03 & 3242 & 0 & 0 & -- \\
+ & B & 0.01 & 3150 & 0 & 91 & -- \\
+ & C & 0.00 & 3112 & 0 & 48 & -- \\
+\midrule
+LHR & A & 0.02 & 6627 & 0 & 0 & -- \\
+ & B & 0.03 & 6460 & 0 & 176 & -- \\
+ & C & 0.04 & 6411 & 0 & 64 & -- \\
+\midrule
+\multicolumn{7}{l}{\emph{Control}} \\
+PT & A & 0.15 & -- & -- & -- & -- \\
+\midrule
+LHR & A & 0.10 & -- & -- & -- & -- \\
+\midrule
+\multicolumn{7}{l}{\emph{Late MAC}} \\
+PT & A & 0.03 & 3242 & 0 & 10 & 10/10 \\
+ & B & 0.00 & 3149 & 0 & 103 & 10/10 \\
+ & C & 0.01 & 3124 & 1 & 45 & 10/10 \\
+\midrule
+LHR & A & 0.03 & 6627 & 0 & 10 & 10/10 \\
+ & B & 0.03 & 6434 & 0 & 212 & 10/10 \\
+ & C & 0.04 & 6415 & 0 & 70 & 10/10 \\
+\midrule
+\multicolumn{7}{l}{\emph{Forged}} \\
+PT & A & 0.03 & 3232 & 10 & 0 & 10/10 \\
+\midrule
+LHR & A & 0.02 & 6617 & 10 & 0 & 10/10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Testbed validation over the air: loss of real frames (\%, mean$\pm$s.d. of 3 runs) without TESLA (control) and with TESLA, at the same frame rate; $\Delta$ is TESLA minus control, in percentage points. Configurations as in Table~\ref{tab:overhead}.}
+\label{tab:control}
+\begin{tabular}{llrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Loss (\%)} &  \\
+\cmidrule(lr){4-5}
+Dataset & Config. & Frames/s & Control & TESLA & $\Delta$ \\
+\midrule
+PT & A & 155 & $12.5\pm0.4$ & $13.0\pm0.4$ & +0.5 \\
+\midrule
+LHR & A & 350 & $12.8\pm0.8$ & $12.4\pm1.3$ & -0.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.0pt}
+\caption{TESLA runs, in \%: loss of real frames over the air (mean$\pm$s.d. of 3 runs); frames lost when the previous frame on the channel was also lost (mean$\pm$s.d.); legitimate MACs classified \texttt{UNSAFE} over the air, with the expected $\delta/T$ in parentheses; and real frames authenticated offline and over the air (H2). The difference between the offline and the over-the-air columns is mainly the effect of the frame loss. Configurations as in Table~\ref{tab:overhead}.}
+\label{tab:ota}
+\begin{tabular}{llrrrrr}
+\toprule
+ & & Loss of & Lost after & MACs & \multicolumn{2}{c}{Frames authenticated} \\
+\cmidrule(lr){6-7}
+Dataset & Config. & real frames & a loss & UNSAFE & Offline & Over the air \\
+\midrule
+PT & A & $13.0\pm0.4$ & $36.6\pm2.0$ & 0.0 (0) & 98.0 & 63.9 \\
+ & B & $12.0\pm0.9$ & $24.5\pm1.7$ & 8.0 (5) & 95.3 & 60.5 \\
+ & C & $12.6\pm0.7$ & $13.7\pm2.3$ & 3.3 (2) & 94.1 & 60.2 \\
+\midrule
+LHR & A & $12.4\pm1.3$ & $65.7\pm1.8$ & 0.0 (0) & 97.8 & 67.7 \\
+ & B & $13.1\pm1.8$ & $58.4\pm3.1$ & 8.0 (5) & 95.3 & 62.1 \\
+ & C & $14.0\pm1.6$ & $54.2\pm10.8$ & 2.8 (2) & 94.6 & 63.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Over-the-air authentication latency, from the reception of a frame to the verdict of its MAC, over the 3 runs: median and 95th percentile, frames above the 10\,s ESASSP limit, median wait for the MAC and for the key, key frames lost, and keys received complete (all three fragments). Key values are the mean over the runs. Configurations as in Table~\ref{tab:overhead}.}
+\label{tab:latency}
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Latency (s)} & \% frames & \multicolumn{2}{c}{Wait (s)} & \multicolumn{2}{c}{Keys (\%)} \\
+\cmidrule(lr){3-4} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Dataset & Config. & Median & p95 & $>$10\,s & MAC & Key & Fr. lost & Complete \\
+\midrule
+PT & A & 2.2 & 4.3 & 0.2 & 0.07 & 1.97 & 12.6 & 75 \\
+ & B & 2.0 & 5.4 & 0.4 & 0.06 & 1.70 & 11.9 & 76 \\
+ & C & 3.9 & 11.8 & 8.0 & 0.06 & 3.67 & 12.4 & 75 \\
+\midrule
+LHR & A & 2.3 & 4.9 & 0.3 & 0.06 & 2.03 & 12.4 & 82 \\
+ & B & 2.0 & 5.4 & 0.4 & 0.06 & 1.71 & 12.9 & 81 \\
+ & C & 4.0 & 10.4 & 6.0 & 0.06 & 3.67 & 13.6 & 81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Attacks injected and their outcome: detected (\texttt{UNSAFE} for late MAC, \texttt{UNVERIFIED} for forged), lost in the channel, or accepted as \texttt{AUTHENTIC}. Configurations as in Table~\ref{tab:overhead}.}
+\label{tab:attacks}
+\begin{tabular}{lllrrrr}
+\toprule
+ & & & \multicolumn{4}{c}{Attacks} \\
+\cmidrule(lr){4-7}
+Attack & Dataset & Config. & Injected & Detected & Lost & Accepted \\
+\midrule
+\multicolumn{7}{l}{\emph{Offline}} \\
+Late MAC & PT & A & 10 & 10 & 0 & 0 \\
+ &  & B & 10 & 10 & 0 & 0 \\
+ &  & C & 10 & 10 & 0 & 0 \\
+ & LHR & A & 10 & 10 & 0 & 0 \\
+ &  & B & 10 & 10 & 0 & 0 \\
+ &  & C & 10 & 10 & 0 & 0 \\
+\midrule
+Forged & PT & A & 10 & 10 & 0 & 0 \\
+ & LHR & A & 10 & 10 & 0 & 0 \\
+\midrule
+\textbf{Total} &  &  & 80 & 80 & 0 & 0 \\
+\midrule
+\multicolumn{7}{l}{\emph{Over the air}} \\
+Late MAC & PT & A & 10 & 10 & 0 & 0 \\
+ &  & B & 10 & 9 & 1 & 0 \\
+ &  & C & 10 & 9 & 1 & 0 \\
+ & LHR & A & 10 & 8 & 2 & 0 \\
+ &  & B & 10 & 9 & 1 & 0 \\
+ &  & C & 10 & 9 & 1 & 0 \\
+\midrule
+Forged & PT & A & 10 & 7 & 3 & 0 \\
+ & LHR & A & 10 & 10 & 0 & 0 \\
+\midrule
+\textbf{Total} &  &  & 80 & 71 & 9 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Clock error over the air: time at which the receiver recorded each frame minus the time at which it was sent, in seconds. A positive value means that the frame was recorded later than it was sent; the security condition requires values above $-\delta = -0.1$\,s. Min and max: over all frames of the runs; median: range of the medians of the runs; NTP: largest uncertainty of the offset measurement (ms); drift: largest change of the offset during a run (ms). Other: control and attack runs. Configurations as in Table~\ref{tab:overhead}.}
+\label{tab:clock}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & & \multicolumn{3}{c}{Error (s)} & \multicolumn{2}{c}{NTP (ms)} \\
+\cmidrule(lr){4-6} \cmidrule(lr){7-8}
+Dataset & Config. & Runs & Min & Median & Max & Unc. & Drift \\
+\midrule
+PT & A & 3 & +0.014 & +0.048--0.064 & +0.111 & 16 & 0.7 \\
+ & B & 3 & +0.015 & +0.050--0.065 & +0.124 & 15 & 0.6 \\
+ & C & 3 & +0.015 & +0.049--0.065 & +0.120 & 15 & 0.5 \\
+ & Other & 7 & +0.014 & +0.048--0.065 & +0.173 & 16 & 0.6 \\
+\midrule
+LHR & A & 3 & +0.015 & +0.049--0.064 & +0.225 & 16 & 0.3 \\
+ & B & 3 & +0.015 & +0.049--0.070 & +0.128 & 16 & 0.6 \\
+ & C & 3 & +0.014 & +0.049--0.057 & +0.123 & 16 & 0.3 \\
+ & Other & 7 & +0.014 & +0.049--0.064 & +0.138 & 16 & 0.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

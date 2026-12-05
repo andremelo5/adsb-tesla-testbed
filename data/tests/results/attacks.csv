@@ -1,0 +1,17 @@
+mode,attack,dataset,config,attacks,received,detected,lost,accepted,no_verdict
+offline,late-MAC,PT,T1_d2,10,10,10,0,0,0
+offline,late-MAC,PT,T2_d1,10,10,10,0,0,0
+offline,late-MAC,PT,T5_d1,10,10,10,0,0,0
+offline,late-MAC,LHR,T1_d2,10,10,10,0,0,0
+offline,late-MAC,LHR,T2_d1,10,10,10,0,0,0
+offline,late-MAC,LHR,T5_d1,10,10,10,0,0,0
+offline,forged,PT,T1_d2,10,10,10,0,0,0
+offline,forged,LHR,T1_d2,10,10,10,0,0,0
+over_the_air,late-MAC,PT,T1_d2,10,10,10,0,0,0
+over_the_air,late-MAC,PT,T2_d1,10,9,9,1,0,0
+over_the_air,late-MAC,PT,T5_d1,10,9,9,1,0,0
+over_the_air,late-MAC,LHR,T1_d2,10,8,8,2,0,0
+over_the_air,late-MAC,LHR,T2_d1,10,9,9,1,0,0
+over_the_air,late-MAC,LHR,T5_d1,10,9,9,1,0,0
+over_the_air,forged,PT,T1_d2,10,7,7,3,0,0
+over_the_air,forged,LHR,T1_d2,10,10,10,0,0,0

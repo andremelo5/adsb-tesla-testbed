@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+ 
+[project]
+name = "adsb-tesla-testbed"
+version = "0.1.0"
+description = "Testbed for TESLA authentication in legacy ADS-B (1090ES) frames, with HackRF One radios - University of Coimbra (DEI)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "André Melo" }]
+dependencies = [
+    "pyModeS>=3.0",     # decoding of the received frames (decode_tesla.py)
+    "numpy>=1.26",      # IQ encoder (external/realtime_adsb_out)
+    "matplotlib>=3.8",  # latency figure (plot_latency.py)
+]
+
+[project.optional-dependencies]
+# Only to download the OpenSky data (opensky/fetch_opensky.py)
+opensky = ["trino"]
+
+# The folders in src/ (tesla, transmitter, opensky, analysis, ...) have no
+# __init__.py, so install with "pip install -e ." (editable): it adds src/ to
+# the Python path, so "import tesla.sender" works from any folder.
+[tool.setuptools.packages.find]
+where = ["src"]

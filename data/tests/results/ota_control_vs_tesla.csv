@@ -1,0 +1,3 @@
+dataset,config,rate,control_runs,control_loss_mean,control_loss_sd,tesla_runs,tesla_real_loss_mean,tesla_real_loss_sd,difference
+PT,T1_d2,155.0250,3,12.4534,0.4185,3,12.9725,0.3931,0.5191
+LHR,T1_d2,349.6750,3,12.8460,0.8074,3,12.4109,1.2647,-0.4352

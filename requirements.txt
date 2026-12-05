@@ -1,0 +1,5 @@
+pyModeS>=3.0      # decoding of the received frames (decode_tesla.py)
+numpy>=1.26.0     # IQ encoder (external/realtime_adsb_out)
+matplotlib>=3.8   # figures (plot_latency.py)
+# Optional: only to download the OpenSky data (opensky/fetch_opensky.py)
+# trino
